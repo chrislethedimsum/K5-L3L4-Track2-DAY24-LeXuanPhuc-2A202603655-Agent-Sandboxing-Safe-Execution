@@ -17,6 +17,7 @@ models/
 .env.*
 
 # Python
+.tools/
 __pycache__/
 *.py[cod]
 .venv/

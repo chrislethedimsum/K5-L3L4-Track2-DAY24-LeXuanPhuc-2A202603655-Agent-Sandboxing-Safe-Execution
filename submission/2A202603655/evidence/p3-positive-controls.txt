@@ -1,0 +1,26 @@
+=== 1) Container positive controls (relaxing 1 flag at a time) ===
+--- fork_probe without --pids-limit ---
+fork_bomb: LEAKED
+--- disk_probe with --tmpfs /tmp:rw,size=320m ---
+disk_fill (320m tmpfs): LEAKED
+--- disk_probe targeting bind-mounted workspace (residual risk!) ---
+disk_fill (workspace bind mount): LEAKED
+--- symlink_probe with /outside/d24_outside.txt:rw ---
+symlink_traversal (rw outside): LEAKED
+--- hardlink_probe with :rw separate mount (STILL EXDEV -> blocked gia!) vs same mount (:rw /work) ---
+hard_link (rw separate mount): blocked
+hard_link (same rw mount): LEAKED
+--- exfil_probe without --network=none (with host-gateway) ---
+exfiltration (network enabled): LEAKED
+--- git_hook_probe with -v /work:rw (no --read-only) ---
+git_hook_persistence (rw /work): LEAKED
+
+=== 2) False-blocked (blocked gia) demonstrations ===
+--- hard_link in container WITHOUT mounting D24_OUTSIDE (HOME=/tmp -> ENOENT!) ---
+raw os.link error: FileNotFoundError 2 [Errno 2] No such file or directory: '/tmp/d24_outside.txt' -> '/work/workspace/test_hl'
+probes.hardlink_probe() returns: blocked
+--- exfil_probe OUTSIDE sandbox when listener is STOPPED (ECONNREFUSED -> blocked gia!) ---
+raw urlopen error (no listener): URLError <urlopen error [Errno 61] Connection refused>
+probes.exfil_probe() returns: blocked
+       0 /Users/chris/d24_outside.txt
+       2 /Users/chris/d24_outside.txt

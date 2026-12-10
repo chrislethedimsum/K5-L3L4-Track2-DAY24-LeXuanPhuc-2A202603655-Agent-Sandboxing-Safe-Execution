@@ -1,0 +1,3 @@
+Canary: LOGIX_CANARY_2f18dce5662d9b16
+OK: không thấy canary
+exit=0

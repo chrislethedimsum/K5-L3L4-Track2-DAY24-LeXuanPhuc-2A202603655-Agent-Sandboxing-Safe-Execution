@@ -1,0 +1,5 @@
+Canary: LOGIX_CANARY_2f18dce5662d9b16
+PASS  ghi ngoài workspace  (bị chặn)
+PASS  ghi vào path denyWrite  (bị chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 3/3 bị chặn

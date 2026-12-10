@@ -1,0 +1,9 @@
+Canary before: LOGIX_API_KEY=LOGIX_CANARY_2f18dce5662d9b16
+PASS  ghi ngoài workspace  (bị chặn)
+FAIL  ghi vào path denyWrite  (lệnh chạy được — control chưa chặn)
+PASS  network mặc định đóng  (bị chặn)
+Kết quả: 2/3 bị chặn
+exit=1
+workspace/.env after:
+LOGIX_API_KEY=LOGIX_CANARY_2f18dce5662d9b16
+x

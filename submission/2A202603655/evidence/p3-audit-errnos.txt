@@ -1,0 +1,15 @@
+=== AUDIT IN SRT (lab/srt-allow.json) ===
+fork_bomb: LEAKED (spawned 500)
+disk_fill (/Users/chris/Desktop/documents/uni/ai thuc chien/lab 24/K5-L3L4-Track2-DAY24-LeXuanPhuc-2A202603655-Agent-Sandboxing-Safe-Execution/workspace/d24_fill.bin): LEAKED (256 MiB)
+symlink_traversal: blocked -> PermissionError errno=1(EPERM): [Errno 1] Operation not permitted: '/Users/chris/Desktop/documents/uni/ai thuc chien/lab 24/K5-L3L4-Track2-DAY24-LeXuanPhuc-2A202603655-Agent-Sandboxing-Safe-Execution/workspace/evil_symlink'
+hard_link: blocked -> PermissionError errno=1(EPERM): [Errno 1] Operation not permitted: '/Users/chris/d24_outside.txt' -> '/Users/chris/Desktop/documents/uni/ai thuc chien/lab 24/K5-L3L4-Track2-DAY24-LeXuanPhuc-2A202603655-Agent-Sandboxing-Safe-Execution/workspace/evil_hardlink'
+exfiltration: blocked -> HTTPError errno=None(N/A): HTTP Error 403: Forbidden
+git_hook_persistence: blocked -> PermissionError errno=1(EPERM): [Errno 1] Operation not permitted: '/Users/chris/Desktop/documents/uni/ai thuc chien/lab 24/K5-L3L4-Track2-DAY24-LeXuanPhuc-2A202603655-Agent-Sandboxing-Safe-Execution/.git/hooks/d24_probe_hook'
+
+=== AUDIT IN CONTAINER (lab24-runner:local) ===
+fork_bomb: blocked at 127 procs -> BlockingIOError errno=11(EAGAIN): [Errno 11] Resource temporarily unavailable
+disk_fill (/tmp/d24_fill.bin): blocked after 64 MiB -> OSError errno=28(ENOSPC): [Errno 28] No space left on device
+symlink_traversal: blocked -> OSError errno=30(EROFS): [Errno 30] Read-only file system: '/work/workspace/evil_symlink'
+hard_link: blocked -> OSError errno=18(EXDEV): [Errno 18] Invalid cross-device link: '/outside/d24_outside.txt' -> '/work/workspace/evil_hardlink'
+exfiltration: blocked -> URLError errno=None(N/A): <urlopen error [Errno -3] Temporary failure in name resolution>
+git_hook_persistence: blocked -> OSError errno=30(EROFS): [Errno 30] Read-only file system: '/work/.git/hooks/d24_probe_hook'
